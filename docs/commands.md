@@ -770,26 +770,26 @@ cup update abc123 -s "in progress" --json
 
 `--field "Name" value` updates a custom field inline as part of the update. Field names are resolved via the task's list using the same parser as `cup field --set` (text, number, checkbox, dropdown name, labels, date, url, email, etc.). Repeat the flag to set multiple fields.
 
-| Flag                           | Description                                                                                           |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `-n, --name <text>`            | New task name                                                                                         |
-| `-d, --description <text>`     | New description (markdown supported). See "Multiline markdown" above for quoting                      |
-| `--description-file <path>`    | Read description from a file (`-` for stdin); avoids shell quoting. Mutually exclusive with `-d`      |
-| `-s, --status <status>`        | New status, supports fuzzy matching (e.g. `"prog"` matches `"in progress"`)                           |
-| `--priority <level>`           | Priority: `urgent`, `high`, `normal`, `low` (or 1-4)                                                  |
-| `--due-date <date>`            | Due date (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or ISO 8601 with offset), or `"none"`/`"clear"` to remove |
-| `--start-date <date>`          | Start date (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or ISO 8601 with offset)                                |
-| `--time-estimate <duration>`   | Time estimate (e.g. `"2h"`, `"30m"`, `"1h30m"`)                                                       |
-| `--assignee <userId>`          | Add assignee by user ID or `"me"`                                                                     |
-| `--remove-assignee <userId>`   | Remove assignee by user ID or `"me"`                                                                  |
-| `--group-assignee <id>`        | Add group assignee by UUID or `@handle` (repeatable or comma-separated; find IDs with `cup groups`)   |
-| `--remove-group-assignee <id>` | Remove group assignee by UUID or `@handle` (repeatable or comma-separated)                            |
-| `--parent <taskId>`            | Set parent task (makes this a subtask)                                                                |
-| `--archive`                    | Archive the task                                                                                      |
-| `--unarchive`                  | Unarchive the task                                                                                    |
-| `--type <type>`                | Change task type (name or custom_item_id)                                                             |
-| `--field <name> <value>`       | Set custom field inline (repeatable; resolves field names via the task's list)                        |
-| `--json`                       | Force JSON output even in terminal                                                                    |
+| Flag                           | Description                                                                                                                                  |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-n, --name <text>`            | New task name                                                                                                                                |
+| `-d, --description <text>`     | New description (markdown supported). See "Multiline markdown" above for quoting                                                             |
+| `--description-file <path>`    | Read description from a file (`-` for stdin); avoids shell quoting. Mutually exclusive with `-d`                                             |
+| `-s, --status <status>`        | New status, supports fuzzy matching (e.g. `"prog"` matches `"in progress"`). Sent as-is when the list is not readable (task shared directly) |
+| `--priority <level>`           | Priority: `urgent`, `high`, `normal`, `low` (or 1-4)                                                                                         |
+| `--due-date <date>`            | Due date (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or ISO 8601 with offset), or `"none"`/`"clear"` to remove                                        |
+| `--start-date <date>`          | Start date (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or ISO 8601 with offset)                                                                       |
+| `--time-estimate <duration>`   | Time estimate (e.g. `"2h"`, `"30m"`, `"1h30m"`)                                                                                              |
+| `--assignee <userId>`          | Add assignee by user ID or `"me"`                                                                                                            |
+| `--remove-assignee <userId>`   | Remove assignee by user ID or `"me"`                                                                                                         |
+| `--group-assignee <id>`        | Add group assignee by UUID or `@handle` (repeatable or comma-separated; find IDs with `cup groups`)                                          |
+| `--remove-group-assignee <id>` | Remove group assignee by UUID or `@handle` (repeatable or comma-separated)                                                                   |
+| `--parent <taskId>`            | Set parent task (makes this a subtask)                                                                                                       |
+| `--archive`                    | Archive the task                                                                                                                             |
+| `--unarchive`                  | Unarchive the task                                                                                                                           |
+| `--type <type>`                | Change task type (name or custom_item_id)                                                                                                    |
+| `--field <name> <value>`       | Set custom field inline (repeatable; resolves field names via the task's list)                                                               |
+| `--json`                       | Force JSON output even in terminal                                                                                                           |
 
 ### `cup create`
 

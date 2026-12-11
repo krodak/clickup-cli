@@ -262,13 +262,28 @@ function hasUpdateFields(options: UpdateTaskOptions): boolean {
   )
 }
 
+const ACCESS_DENIED_RE = /^ClickUp API error (401|403):/
+
+function isAccessDenied(err: unknown): boolean {
+  return err instanceof Error && ACCESS_DENIED_RE.test(err.message)
+}
+
 async function resolveStatus(
   client: ClickUpClient,
   taskId: string,
   statusInput: string,
 ): Promise<string> {
   const task = await client.getTask(taskId)
-  const list = await client.getListWithStatuses(task.list.id)
+  let list: Awaited<ReturnType<ClickUpClient['getListWithStatuses']>>
+  try {
+    list = await client.getListWithStatuses(task.list.id)
+  } catch (err) {
+    if (!isAccessDenied(err)) throw err
+    process.stderr.write(
+      `Cannot read statuses of list ${task.list.id} (no list access); sending status "${statusInput}" as-is\n`,
+    )
+    return statusInput
+  }
   const available = list.statuses.map(s => s.status)
   const matched = matchStatus(statusInput, available)
 
