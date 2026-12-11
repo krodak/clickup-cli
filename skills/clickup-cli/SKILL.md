@@ -273,7 +273,7 @@ All commands support `--help` for full flag details. All commands support `--jso
 | Task IDs | Native (`abc123def`) or custom (`PROJ-123`). Custom IDs auto-detected by `PREFIX-DIGITS` format |
 | Task URLs | All commands that accept a task ID also accept full ClickUp URLs (`https://app.clickup.com/t/<id>` or `https://app.clickup.com/t/<workspace>/<id>`). The ID is auto-extracted |
 | View URLs | All commands that accept a view ID also accept full ClickUp view URLs (`https://app.clickup.com/<workspace>/v/<type>/<viewId>`). The ID is auto-extracted |
-| `--status` | Fuzzy matching: exact > starts-with > contains. Prints match to stderr |
+| `--status` | Fuzzy matching: exact > starts-with > contains. Prints match to stderr. Without list access (task shared directly), sent as-is |
 | `--priority` | Names (`urgent`, `high`, `normal`, `low`) or numbers (1-4) |
 | `--due-date` | `YYYY-MM-DD` (date only), `YYYY-MM-DDTHH:MM` (with time), or full ISO 8601 with offset. Time-of-day formats set `due_date_time: true` in ClickUp |
 | `--assignee` | User ID or `me` |

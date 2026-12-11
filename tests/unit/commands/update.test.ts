@@ -541,6 +541,38 @@ describe('fuzzy status matching', () => {
     ).rejects.toThrow('open, in progress, review, done')
   })
 
+  it('sends status as-is when the list is not accessible (401)', async () => {
+    mockGetListWithStatuses.mockRejectedValueOnce(
+      new Error('ClickUp API error 401: You do not have access to this List'),
+    )
+    const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
+    const { updateTask } = await import('../../../src/commands/update.js')
+    await updateTask({ apiToken: 'pk_t', teamId: 'team1' }, 't1', { status: 'done' })
+    expect(mockUpdateTask).toHaveBeenCalledWith('t1', { status: 'done' })
+    expect(stderr).toHaveBeenCalledWith(expect.stringContaining('no list access'))
+    stderr.mockRestore()
+  })
+
+  it('sends status as-is when the list is forbidden (403)', async () => {
+    mockGetListWithStatuses.mockRejectedValueOnce(
+      new Error('ClickUp API error 403: You do not have access to this Space'),
+    )
+    const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
+    const { updateTask } = await import('../../../src/commands/update.js')
+    await updateTask({ apiToken: 'pk_t', teamId: 'team1' }, 't1', { status: 'Done' })
+    expect(mockUpdateTask).toHaveBeenCalledWith('t1', { status: 'Done' })
+    stderr.mockRestore()
+  })
+
+  it('rethrows non-access errors from the list lookup', async () => {
+    mockGetListWithStatuses.mockRejectedValueOnce(new Error('ClickUp API error 500: boom'))
+    const { updateTask } = await import('../../../src/commands/update.js')
+    await expect(
+      updateTask({ apiToken: 'pk_t', teamId: 'team1' }, 't1', { status: 'done' }),
+    ).rejects.toThrow('500')
+    expect(mockUpdateTask).not.toHaveBeenCalled()
+  })
+
   it('sets custom_item_id when numeric --type is passed via buildUpdatePayload', async () => {
     const { buildUpdatePayload } = await import('../../../src/commands/update.js')
     const payload = buildUpdatePayload({ type: '1001' })
