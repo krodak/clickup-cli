@@ -564,6 +564,7 @@ export function buildProgram(programName = basename(process.argv[1] ?? 'cup')): 
       '--time-estimate <duration>',
       'Time estimate (e.g. "2h", "30m", "1h30m", "0" or "none" to clear)',
     )
+    .option('--points <number>', 'Set native Sprint Points (non-negative number)')
     .option('--assignee <userId>', 'Add assignee by user ID or "me"')
     .option('--remove-assignee <userId>', 'Remove assignee by user ID or "me"')
     .option(
@@ -634,7 +635,7 @@ export function buildProgram(programName = basename(process.argv[1] ?? 'cup')): 
           const hasTypeName = opts.type !== undefined
           if (!hasFields && !hasTypeName && Object.keys(payload).length === 0) {
             throw new Error(
-              'Provide at least one of: --name, --description, --status, --priority, --due-date, --time-estimate, --assignee, --remove-assignee, --group-assignee, --remove-group-assignee, --parent, --archive, --unarchive, --type, --field',
+              'Provide at least one of: --name, --description, --status, --priority, --due-date, --time-estimate, --points, --assignee, --remove-assignee, --group-assignee, --remove-group-assignee, --parent, --archive, --unarchive, --type, --field',
             )
           }
           let result: { id: string; name: string } | undefined
@@ -694,6 +695,7 @@ export function buildProgram(programName = basename(process.argv[1] ?? 'cup')): 
     .option('--tags <tags>', 'Comma-separated tag names')
     .option('--custom-item-id <id>', 'Custom task type ID (use to create initiatives)')
     .option('--time-estimate <duration>', 'Time estimate (e.g. "2h", "30m", "1h30m")')
+    .option('--points <number>', 'Set native Sprint Points (non-negative number)')
     .option('--template <id>', 'Create from a task template (find IDs with cup templates)')
     .option('--field <nameAndValue...>', 'Set custom field: --field "Name" value (can repeat)')
     .option('--json', 'Force JSON output even in terminal')

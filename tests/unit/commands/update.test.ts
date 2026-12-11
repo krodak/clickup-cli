@@ -90,6 +90,26 @@ describe('updateTask', () => {
     expect(result.id).toBe('t1')
   })
 
+  it.each([
+    ['2.5', 2.5],
+    ['0', 0],
+  ])('sends %s as the only update field', async (input, points) => {
+    const { buildUpdatePayload, updateTask } = await import('../../../src/commands/update.js')
+    const payload = buildUpdatePayload({ points: input })
+    await updateTask({ apiToken: 'pk_t', teamId: 'team1' }, 't1', payload)
+    expect(mockUpdateTask).toHaveBeenCalledWith('t1', { points })
+  })
+
+  it.each(['', ' ', '-1', 'NaN', 'Infinity', '2h', '0x10'])(
+    'rejects invalid points %j',
+    async input => {
+      const { buildUpdatePayload } = await import('../../../src/commands/update.js')
+      expect(() => buildUpdatePayload({ points: input })).toThrow(
+        'Sprint Points must be a non-negative number',
+      )
+    },
+  )
+
   it('calls API with status update', async () => {
     const { updateTask } = await import('../../../src/commands/update.js')
     await updateTask({ apiToken: 'pk_t', teamId: 'team1' }, 't1', { status: 'done' })

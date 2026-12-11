@@ -267,6 +267,7 @@ ${renderZshTopLevelCommands(name)}
             '--due-date[Due date (YYYY-MM-DD or "none" to clear)]:date:' \\
             '--start-date[Start date]:date:' \\
             '--time-estimate[Time estimate]:duration:' \\
+            '--points[Sprint Points]:number:' \\
             '--assignee[Add assignee]:user_id:' \\
             '--remove-assignee[Remove assignee]:user_id:' \\
             '--parent[Set parent task]:task_id:' \\
@@ -289,6 +290,7 @@ ${renderZshTopLevelCommands(name)}
             '--tags[Comma-separated tag names]:tags:' \\
             '--custom-item-id[Custom task type ID]:id:' \\
             '--time-estimate[Time estimate]:duration:' \\
+            '--points[Sprint Points]:number:' \\
             '--template[Create from a task template]:template_id:' \\
             '--json[Force JSON output]'
           ;;

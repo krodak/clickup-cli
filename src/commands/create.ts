@@ -1,7 +1,13 @@
 import { ClickUpClient } from '../api.js'
 import type { CreateTaskOptions } from '../api.js'
 import type { Config } from '../config.js'
-import { parsePriority, parseDueDate, parseAssigneeId, parseTimeEstimate } from './update.js'
+import {
+  parsePriority,
+  parseDueDate,
+  parseAssigneeId,
+  parseTimeEstimate,
+  parsePoints,
+} from './update.js'
 
 export interface CreateOptions {
   list?: string
@@ -17,6 +23,7 @@ export interface CreateOptions {
   tags?: string
   customItemId?: string
   timeEstimate?: string
+  points?: string
   template?: string
   customFields?: Array<{ id: string; value: unknown }>
 }
@@ -92,6 +99,9 @@ export async function createTask(
   }
   if (options.timeEstimate !== undefined) {
     payload.time_estimate = parseTimeEstimate(options.timeEstimate)
+  }
+  if (options.points !== undefined) {
+    payload.points = parsePoints(options.points)
   }
   if (options.customFields !== undefined && options.customFields.length > 0) {
     payload.custom_fields = options.customFields

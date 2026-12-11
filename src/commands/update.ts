@@ -163,6 +163,14 @@ export function parseTimeEstimate(value: string): number {
   )
 }
 
+export function parsePoints(value: string): number {
+  const trimmed = value.trim()
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(trimmed)) {
+    throw new Error('Sprint Points must be a non-negative number')
+  }
+  return Number(trimmed)
+}
+
 export interface UpdateCommandOptions {
   name?: string
   description?: string
@@ -175,6 +183,7 @@ export interface UpdateCommandOptions {
   groupAssigneeIds?: string[]
   removeGroupAssigneeIds?: string[]
   timeEstimate?: string
+  points?: string
   parent?: string
   archive?: boolean
   unarchive?: boolean
@@ -230,6 +239,9 @@ export function buildUpdatePayload(
   if (opts.timeEstimate !== undefined) {
     payload.time_estimate = parseTimeEstimate(opts.timeEstimate)
   }
+  if (opts.points !== undefined) {
+    payload.points = parsePoints(opts.points)
+  }
   if (opts.parent !== undefined) {
     payload.parent = opts.parent
   }
@@ -254,6 +266,7 @@ function hasUpdateFields(options: UpdateTaskOptions): boolean {
     options.due_date !== undefined ||
     options.start_date !== undefined ||
     options.time_estimate !== undefined ||
+    options.points !== undefined ||
     options.assignees !== undefined ||
     options.group_assignees !== undefined ||
     options.parent !== undefined ||
@@ -321,7 +334,7 @@ export async function updateTask(
 ): Promise<{ id: string; name: string }> {
   if (!hasUpdateFields(options) && typeInput === undefined)
     throw new Error(
-      'Provide at least one of: --name, --description, --status, --priority, --due-date, --start-date, --time-estimate, --assignee, --remove-assignee, --group-assignee, --remove-group-assignee, --parent, --archive, --unarchive, --type',
+      'Provide at least one of: --name, --description, --status, --priority, --due-date, --start-date, --time-estimate, --points, --assignee, --remove-assignee, --group-assignee, --remove-group-assignee, --parent, --archive, --unarchive, --type',
     )
 
   const client = new ClickUpClient(config)
