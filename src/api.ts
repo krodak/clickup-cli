@@ -34,6 +34,7 @@ export interface Task {
   start_date?: string | null
   due_date?: string | null
   time_estimate?: number | null
+  points?: number | null
   time_spent?: number
   tags?: Array<{ name: string }>
   date_created?: string
@@ -88,6 +89,7 @@ export interface UpdateTaskOptions {
   start_date?: number | null
   start_date_time?: boolean
   time_estimate?: number
+  points?: number
   assignees?: { add?: number[]; rem?: number[] }
   group_assignees?: { add?: string[]; rem?: string[] }
   parent?: string | null

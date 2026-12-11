@@ -105,6 +105,7 @@ export function formatTaskDetail(task: Task): string {
     ['Start', task.start_date ? formatDate(task.start_date) : undefined],
     ['Due', task.due_date ? colorDueDate(formatDate(task.due_date), task.due_date) : undefined],
     ['Estimate', task.time_estimate ? formatDuration(task.time_estimate) : undefined],
+    ['Sprint Points', task.points == null ? undefined : String(task.points)],
     ['Tracked', task.time_spent ? formatDuration(task.time_spent) : undefined],
     ['Tags', task.tags?.length ? task.tags.map(t => t.name).join(', ') : undefined],
     ['Lists', task.locations?.length ? task.locations.map(l => l.name).join(', ') : undefined],

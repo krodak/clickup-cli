@@ -255,6 +255,12 @@ describe('formatCustomFieldValue', () => {
 })
 
 describe('formatTaskDetail', () => {
+  it('shows zero Sprint Points and omits unset points', async () => {
+    const { formatTaskDetail } = await import('../../src/interactive.js')
+    expect(formatTaskDetail(makeFullTask({ points: 0 }))).toMatch(/Sprint Points\s+0/)
+    expect(formatTaskDetail(makeFullTask({ points: null }))).not.toContain('Sprint Points')
+  })
+
   it('formats task detail with all populated fields', async () => {
     const { formatTaskDetail } = await import('../../src/interactive.js')
     const task = makeFullTask({

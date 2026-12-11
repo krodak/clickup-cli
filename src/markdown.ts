@@ -101,6 +101,7 @@ export function formatTaskDetailMarkdown(task: Task): string {
         ? formatDuration(task.time_estimate)
         : undefined,
     ],
+    ['Sprint Points', task.points == null ? undefined : String(task.points)],
     [
       'Time Spent',
       task.time_spent != null && task.time_spent > 0 ? formatDuration(task.time_spent) : undefined,

@@ -224,6 +224,13 @@ describe('formatTaskDetailMarkdown', () => {
     date_updated: '1700050000000',
   }
 
+  it('shows fractional Sprint Points and omits unset points', () => {
+    expect(formatTaskDetailMarkdown({ ...fullTask, points: 2.5 })).toContain(
+      '**Sprint Points:** 2.5',
+    )
+    expect(formatTaskDetailMarkdown({ ...fullTask, points: null })).not.toContain('Sprint Points')
+  })
+
   it('renders title as h1', () => {
     const result = formatTaskDetailMarkdown(fullTask)
     expect(result).toContain('# Implement login')

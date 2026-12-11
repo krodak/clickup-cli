@@ -47,6 +47,8 @@ Install the CLI, add the skill file to your agent, and it works with ClickUp. No
 
 > **"Check my sprint and tell me what's behind schedule."**
 
+> **"Set task abc123 to 3 Sprint Points."** (`cup update abc123 --points 3`)
+
 > **"Update the description with your findings and flag blockers in a comment."**
 
 The agent reads the skill file, picks the right `cup` commands, and handles everything. You don't need to learn the CLI - the agent does.

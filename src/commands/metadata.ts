@@ -119,6 +119,7 @@ export const commandMetadata = [
       '--due-date',
       '--start-date',
       '--time-estimate',
+      '--points',
       '--assignee',
       '--remove-assignee',
       '--group-assignee',

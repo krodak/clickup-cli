@@ -175,6 +175,7 @@ export interface UpdateCommandOptions {
   groupAssigneeIds?: string[]
   removeGroupAssigneeIds?: string[]
   timeEstimate?: string
+  points?: string
   parent?: string
   archive?: boolean
   unarchive?: boolean
@@ -230,6 +231,14 @@ export function buildUpdatePayload(
   if (opts.timeEstimate !== undefined) {
     payload.time_estimate = parseTimeEstimate(opts.timeEstimate)
   }
+  if (opts.points !== undefined) {
+    const value = opts.points.trim()
+    const points = Number(value)
+    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) || !Number.isFinite(points)) {
+      throw new Error('Sprint Points must be a non-negative number')
+    }
+    payload.points = points
+  }
   if (opts.parent !== undefined) {
     payload.parent = opts.parent
   }
@@ -254,6 +263,7 @@ function hasUpdateFields(options: UpdateTaskOptions): boolean {
     options.due_date !== undefined ||
     options.start_date !== undefined ||
     options.time_estimate !== undefined ||
+    options.points !== undefined ||
     options.assignees !== undefined ||
     options.group_assignees !== undefined ||
     options.parent !== undefined ||
@@ -321,7 +331,7 @@ export async function updateTask(
 ): Promise<{ id: string; name: string }> {
   if (!hasUpdateFields(options) && typeInput === undefined)
     throw new Error(
-      'Provide at least one of: --name, --description, --status, --priority, --due-date, --start-date, --time-estimate, --assignee, --remove-assignee, --group-assignee, --remove-group-assignee, --parent, --archive, --unarchive, --type',
+      'Provide at least one of: --name, --description, --status, --priority, --due-date, --start-date, --time-estimate, --points, --assignee, --remove-assignee, --group-assignee, --remove-group-assignee, --parent, --archive, --unarchive, --type',
     )
 
   const client = new ClickUpClient(config)

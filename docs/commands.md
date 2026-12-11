@@ -733,7 +733,7 @@ cup folders <spaceId> --json
 
 ### `cup update <id>`
 
-Update a task. Provide at least one of: `--name`, `--description`, `--status`, `--priority`, `--due-date`, `--start-date`, `--time-estimate`, `--assignee`, `--remove-assignee`, `--group-assignee`, `--remove-group-assignee`, `--parent`, `--archive`, `--unarchive`, `--type`, `--field`.
+Update a task. Provide at least one of: `--name`, `--description`, `--status`, `--priority`, `--due-date`, `--start-date`, `--time-estimate`, `--points`, `--assignee`, `--remove-assignee`, `--group-assignee`, `--remove-group-assignee`, `--parent`, `--archive`, `--unarchive`, `--type`, `--field`.
 
 ```bash
 cup update abc123 -s "in progress"
@@ -758,6 +758,7 @@ cup update abc123 --group-assignee 00000000-0000-0000-0000-000000000001  # assig
 cup update abc123 --remove-group-assignee @backend
 cup update abc123 -n "New name" -s "done" --priority urgent
 cup update abc123 --time-estimate 2h
+cup update abc123 --points 3
 cup update abc123 --parent parentTaskId   # make it a subtask
 cup update abc123 --archive               # archive a task
 cup update abc123 --unarchive             # unarchive a task
@@ -780,6 +781,7 @@ cup update abc123 -s "in progress" --json
 | `--due-date <date>`            | Due date (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or ISO 8601 with offset), or `"none"`/`"clear"` to remove                                        |
 | `--start-date <date>`          | Start date (`YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or ISO 8601 with offset)                                                                       |
 | `--time-estimate <duration>`   | Time estimate (e.g. `"2h"`, `"30m"`, `"1h30m"`)                                                                                              |
+| `--points <number>`            | Set native Sprint Points (non-negative number; requires the Sprint Points ClickApp)                                                          |
 | `--assignee <userId>`          | Add assignee by user ID or `"me"`                                                                                                            |
 | `--remove-assignee <userId>`   | Remove assignee by user ID or `"me"`                                                                                                         |
 | `--group-assignee <id>`        | Add group assignee by UUID or `@handle` (repeatable or comma-separated; find IDs with `cup groups`)                                          |
