@@ -109,6 +109,7 @@ export interface CreateTaskOptions {
   start_date?: number
   start_date_time?: boolean
   time_estimate?: number
+  points?: number
   assignees?: number[]
   group_assignees?: string[]
   tags?: string[]

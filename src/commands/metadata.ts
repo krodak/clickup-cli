@@ -155,6 +155,7 @@ export const commandMetadata = [
       '--tags',
       '--custom-item-id',
       '--time-estimate',
+      '--points',
       '--template',
       '--field',
       '--json',

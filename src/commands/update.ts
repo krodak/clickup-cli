@@ -163,6 +163,14 @@ export function parseTimeEstimate(value: string): number {
   )
 }
 
+export function parsePoints(value: string): number {
+  const trimmed = value.trim()
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(trimmed)) {
+    throw new Error('Sprint Points must be a non-negative number')
+  }
+  return Number(trimmed)
+}
+
 export interface UpdateCommandOptions {
   name?: string
   description?: string
@@ -232,12 +240,7 @@ export function buildUpdatePayload(
     payload.time_estimate = parseTimeEstimate(opts.timeEstimate)
   }
   if (opts.points !== undefined) {
-    const value = opts.points.trim()
-    const points = Number(value)
-    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) || !Number.isFinite(points)) {
-      throw new Error('Sprint Points must be a non-negative number')
-    }
-    payload.points = points
+    payload.points = parsePoints(opts.points)
   }
   if (opts.parent !== undefined) {
     payload.parent = opts.parent

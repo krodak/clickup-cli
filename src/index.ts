@@ -695,6 +695,7 @@ export function buildProgram(programName = basename(process.argv[1] ?? 'cup')): 
     .option('--tags <tags>', 'Comma-separated tag names')
     .option('--custom-item-id <id>', 'Custom task type ID (use to create initiatives)')
     .option('--time-estimate <duration>', 'Time estimate (e.g. "2h", "30m", "1h30m")')
+    .option('--points <number>', 'Set native Sprint Points (non-negative number)')
     .option('--template <id>', 'Create from a task template (find IDs with cup templates)')
     .option('--field <nameAndValue...>', 'Set custom field: --field "Name" value (can repeat)')
     .option('--json', 'Force JSON output even in terminal')

@@ -235,6 +235,21 @@ describe('createTask', () => {
     ).rejects.toThrow('non-negative integer')
   })
 
+  it('passes points to API and rejects invalid points', async () => {
+    const { createTask } = await import('../../../src/commands/create.js')
+    await createTask(
+      { apiToken: 'pk_t', teamId: 'tm_1' },
+      { list: 'l1', name: 'Task', points: '2.5' },
+    )
+    expect(mockCreateTask).toHaveBeenCalledWith(
+      'l1',
+      expect.objectContaining({ name: 'Task', points: 2.5 }),
+    )
+    await expect(
+      createTask({ apiToken: 'pk_t', teamId: 'tm_1' }, { list: 'l1', name: 'Task', points: '-1' }),
+    ).rejects.toThrow('Sprint Points must be a non-negative number')
+  })
+
   it('passes time_estimate to API as milliseconds', async () => {
     const { createTask } = await import('../../../src/commands/create.js')
     await createTask(

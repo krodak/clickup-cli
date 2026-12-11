@@ -16,6 +16,7 @@ Status: :white_check_mark: implemented | :construction: planned | :no_entry_sign
 | List subtasks        | `cup subtasks <id>`                                                                | :white_check_mark: |
 | Assign / unassign    | `cup assign <id>`                                                                  | :white_check_mark: |
 | Group assignees      | `cup assign --group`, `cup update --group-assignee`, `cup create --group-assignee` | :white_check_mark: |
+| Sprint Points        | `cup create --points`, `cup update --points`                                       | :white_check_mark: |
 | Duplicate task       | `cup duplicate <id>`                                                               | :white_check_mark: |
 | Create from template | `cup create --template`                                                            | :white_check_mark: |
 | Task members         | `cup task-members <taskId>`                                                        | :white_check_mark: |

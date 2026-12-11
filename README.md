@@ -47,8 +47,6 @@ Install the CLI, add the skill file to your agent, and it works with ClickUp. No
 
 > **"Check my sprint and tell me what's behind schedule."**
 
-> **"Set task abc123 to 3 Sprint Points."** (`cup update abc123 --points 3`)
-
 > **"Update the description with your findings and flag blockers in a comment."**
 
 The agent reads the skill file, picks the right `cup` commands, and handles everything. You don't need to learn the CLI - the agent does.
@@ -175,24 +173,24 @@ npx skills add https://github.com/krodak/clickup-cli
 
 Full CRUD for the core ClickUp workflow:
 
-| Area                 | Capabilities                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅ **Tasks**         | Create, read, update, delete, duplicate, merge, search, subtasks, assign (users and groups), dependencies, links, multi-list, bulk operations (status, assign, due-date, tag, priority, field, move)          |
-| 💬 **Comments**      | Post, edit, delete by ID or by task scope for your own comments, threaded replies, notify all, real @mentions (flag or inline `<@id>` token, notifies the user), clickable rich links, list and view comments |
-| 🗨️ **Chat**          | List channels, send messages, replies, reactions, channel management                                                                                                                                          |
-| 📄 **Docs**          | List, read, create, edit, delete (v3 API)                                                                                                                                                                     |
-| ⏱️ **Time Tracking** | Start/stop timer, log entries, list/update/delete history, per-user time estimates                                                                                                                            |
-| ☑️ **Checklists**    | View, create, delete, add/edit/delete items                                                                                                                                                                   |
-| 🔧 **Custom Fields** | List, create, set, remove values (text, number, dropdown, labels, date, checkbox, url, email, rating, progress, relationship, people)                                                                         |
-| 🏷️ **Tags**          | Add/remove on tasks, space-level create/update/delete                                                                                                                                                         |
-| 🎯 **Goals & OKRs**  | Goals CRUD, key results CRUD                                                                                                                                                                                  |
-| 🏃 **Sprints**       | Auto-detect active sprint, `sprint:current` pseudo-ID for move/create, flexible date parsing, config override, favorite sprint folders                                                                        |
-| ⭐ **Favorites**     | Local favorites for quick access to sprint folders, spaces, lists, folders, views, tasks                                                                                                                      |
-| 👁️ **Views**         | List, get, create, update, delete views on lists                                                                                                                                                              |
-| 🔗 **Webhooks**      | List, create, update, delete webhooks; scope to space, folder, list, or task                                                                                                                                  |
-| 🏢 **Workspace**     | Spaces, folders, lists (full CRUD + rename + from template; subfolder parent IDs in JSON), members, user groups, task types, templates, plan, shared hierarchy                                                |
-| 📎 **Attachments**   | Upload files to tasks, list task attachments, shown in detail views                                                                                                                                           |
-| 📦 **Export**        | Archive tasks and docs as lossless JSON + markdown: by user, space, roadmap list (initiatives grouped), or whole workspace; comment threads, subtask trees, custom fields, attachment binaries                |
+| Area                 | Capabilities                                                                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✅ **Tasks**         | Create, read, update, delete, duplicate, merge, search, subtasks, assign (users and groups), Sprint Points, dependencies, links, multi-list, bulk operations (status, assign, due-date, tag, priority, field, move) |
+| 💬 **Comments**      | Post, edit, delete by ID or by task scope for your own comments, threaded replies, notify all, real @mentions (flag or inline `<@id>` token, notifies the user), clickable rich links, list and view comments       |
+| 🗨️ **Chat**          | List channels, send messages, replies, reactions, channel management                                                                                                                                                |
+| 📄 **Docs**          | List, read, create, edit, delete (v3 API)                                                                                                                                                                           |
+| ⏱️ **Time Tracking** | Start/stop timer, log entries, list/update/delete history, per-user time estimates                                                                                                                                  |
+| ☑️ **Checklists**    | View, create, delete, add/edit/delete items                                                                                                                                                                         |
+| 🔧 **Custom Fields** | List, create, set, remove values (text, number, dropdown, labels, date, checkbox, url, email, rating, progress, relationship, people)                                                                               |
+| 🏷️ **Tags**          | Add/remove on tasks, space-level create/update/delete                                                                                                                                                               |
+| 🎯 **Goals & OKRs**  | Goals CRUD, key results CRUD                                                                                                                                                                                        |
+| 🏃 **Sprints**       | Auto-detect active sprint, `sprint:current` pseudo-ID for move/create, flexible date parsing, config override, favorite sprint folders                                                                              |
+| ⭐ **Favorites**     | Local favorites for quick access to sprint folders, spaces, lists, folders, views, tasks                                                                                                                            |
+| 👁️ **Views**         | List, get, create, update, delete views on lists                                                                                                                                                                    |
+| 🔗 **Webhooks**      | List, create, update, delete webhooks; scope to space, folder, list, or task                                                                                                                                        |
+| 🏢 **Workspace**     | Spaces, folders, lists (full CRUD + rename + from template; subfolder parent IDs in JSON), members, user groups, task types, templates, plan, shared hierarchy                                                      |
+| 📎 **Attachments**   | Upload files to tasks, list task attachments, shown in detail views                                                                                                                                                 |
+| 📦 **Export**        | Archive tasks and docs as lossless JSON + markdown: by user, space, roadmap list (initiatives grouped), or whole workspace; comment threads, subtask trees, custom fields, attachment binaries                      |
 
 [Full API coverage details](docs/api-coverage.md) | [Command reference](docs/commands.md)
 
